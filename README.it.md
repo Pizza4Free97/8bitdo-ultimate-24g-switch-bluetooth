@@ -10,6 +10,21 @@ L'**8BitDo Ultimate 2.4G Wireless** (modello **81HA**) è venduto per PC e, cos�
 
 **Solo per il modello 81HA con selettore X/D e firmware ufficiale 2.04.** Non usarla su altri modelli.
 
+## Quale controller hai? Guarda prima il selettore
+
+8BitDo ha venduto due controller quasi identici, che vengono spesso confusi. **Guarda il selettore della modalità:**
+
+| Posizioni del selettore | Il tuo controller | Nintendo Switch con firmware originale | Questa modifica |
+|---|---|---|---|
+| **X / D** | **Ultimate 2.4G** (versione PC) | solo con il suo dongle, [vedi sotto](#usarlo-sulla-switch-con-il-dongle-senza-modifiche) | **Sì, è fatta per questo** |
+| **Bluetooth / 2.4G** | **Ultimate Bluetooth** (versione Switch) | si abbina già in Bluetooth | **No, non installarla** |
+
+Il punto che confonde: anche l'**Ultimate Bluetooth** ha "2.4G" sul selettore, perché può usare anche un dongle. Questo non lo rende l'"Ultimate 2.4G". Sul vero Ultimate 2.4G il selettore riporta **X** e **D**, cioè due modalità per PC (XInput e DInput), non due tipi di collegamento.
+
+Se hai il selettore **Bluetooth / 2.4G** non ti serve nessuna modifica: mettilo su Bluetooth e tieni premuto il pulsante di abbinamento per circa 3 secondi, come nel [manuale ufficiale](https://manual.8bitdo.com/ultimate-bluetooth-controller/ultimate-switch-bluetooth.html). Le FAQ 8BitDo chiamano quella posizione "S".
+
+Fonti: FAQ 8BitDo per [Ultimate 2.4G](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html) e [Ultimate Bluetooth](https://support.8bitdo.com/faq/ultimate-bluetooth-controller.html).
+
 ## Usarlo sulla Switch con il dongle, senza modifiche
 
 È una funzione ufficiale 8BitDo del **firmware originale**, descritta nelle [FAQ 8BitDo](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html):
@@ -75,6 +90,9 @@ Sì. Con il firmware originale funziona tramite il dongle, dopo aver tenuto prem
 
 **Perché non si abbina alla Switch in Bluetooth?**
 Il firmware originale non si presenta come un controller accettato dalla Switch. La modifica aggiunge proprio questo.
+
+**Che differenza c'è tra Ultimate 2.4G e Ultimate Bluetooth?**
+L'Ultimate 2.4G ha il selettore **X/D** ed è la versione PC. L'Ultimate Bluetooth ha il selettore **Bluetooth/2.4G** ed è la versione Switch. Vedi [la tabella sopra](#quale-controller-hai-guarda-prima-il-selettore).
 
 **Posso ancora usarlo sul PC?**
 Sì, con il dongle: selettore su **D**, tieni **Profile** per circa 5 secondi, fino a due vibrazioni.

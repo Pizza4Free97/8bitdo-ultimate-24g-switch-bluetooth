@@ -8,6 +8,21 @@ The **8BitDo Ultimate 2.4G Wireless Controller** (model **81HA**) is sold for PC
 
 > **Experimental. Use at your own risk.** It has been tested on **one controller and one Nintendo Switch 1**. Flashing modified firmware can make a controller unusable and may void the warranty. This project is not affiliated with 8BitDo or Nintendo.
 
+## Which controller do you have? Check the slider first
+
+8BitDo sold two controllers that look almost the same and are often confused. **Look at the mode slider:**
+
+| Slider positions | Your controller | Nintendo Switch with stock firmware | This patch |
+|---|---|---|---|
+| **X / D** | **Ultimate 2.4G** (PC version) | only with its dongle, [see below](#use-it-on-switch-with-the-dongle-no-patch-needed) | **Yes, made for this one** |
+| **Bluetooth / 2.4G** | **Ultimate Bluetooth** (Switch version) | already pairs over Bluetooth | **No, do not install it** |
+
+The confusing part: the **Ultimate Bluetooth** also has "2.4G" on its slider, because it can use a dongle too. That does not make it the "Ultimate 2.4G". On the real Ultimate 2.4G the slider says **X** and **D**, which are two PC modes (XInput and DInput), not two types of connection.
+
+If you have the **Bluetooth / 2.4G** slider, you need no patch: set it to Bluetooth and hold the pair button for about 3 seconds, as in the [official manual](https://manual.8bitdo.com/ultimate-bluetooth-controller/ultimate-switch-bluetooth.html). The 8BitDo FAQ calls that position "S".
+
+Sources: 8BitDo FAQ for the [Ultimate 2.4G](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html) and the [Ultimate Bluetooth](https://support.8bitdo.com/faq/ultimate-bluetooth-controller.html).
+
 ## Compatibility
 
 | | |
@@ -90,6 +105,9 @@ Yes. With the stock firmware it works through the dongle after holding L1 + Sele
 
 **Why does my 8BitDo Ultimate 2.4G not pair with the Switch over Bluetooth?**
 The stock firmware does not identify itself as a controller the Switch accepts. The patch adds that.
+
+**What is the difference between the Ultimate 2.4G and the Ultimate Bluetooth?**
+The Ultimate 2.4G has an **X/D** slider and is the PC version. The Ultimate Bluetooth has a **Bluetooth/2.4G** slider and is the Switch version. See [the table above](#which-controller-do-you-have-check-the-slider-first).
 
 **Can I still use it on PC?**
 Yes, with the dongle: slider on **D**, hold **Profile** for about 5 seconds until you feel two vibrations.
