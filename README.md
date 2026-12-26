@@ -22,24 +22,39 @@ An unofficial patch that lets the **8BitDo Ultimate 2.4G Wireless Controller** c
 - Not verified: very long sessions, waking the console, rumble, motion controls.
 - The normal dongle mode still works.
 
-## What you need
-
-- Python 3 (no extra packages) and the official Windows *8BitDo Firmware Updater*.
-- Your own copy of the official firmware. **This repository contains no firmware**, only the changed bytes.
-
 ## Install
 
-1. In the official updater, install the official 2.04 once. **Learn the recovery procedure below while everything is stock.**
-2. The updater keeps the downloaded file in its `updateFile` folder, as a `.dat` of 356,380 bytes. Copy it somewhere safe as `official.dat`.
-3. Create the patched file. The script stops if the input is not the exact expected file:
+You need Windows, the official *8BitDo Firmware Updater* and a USB cable. **This repository contains no firmware**, only the changed bytes.
+
+### Step 1: install the official 2.04 once
+
+1. Turn the controller off (hold **Home** for about 8 seconds).
+2. Hold **only L1 + R1**, plug in the cable, release after 2 seconds.
+3. In the 8BitDo updater choose **Ultimate 2.4g**, then **V2.04**, and update.
+
+This downloads the official file, and it is also exactly how you go back to stock later.
+
+Then [download this project](https://github.com/Pizza4Free97/8bitdo-ultimate-24g-switch-bluetooth/archive/refs/heads/main.zip), **extract the whole ZIP**, and choose **one** of the two methods.
+
+### Step 2: manual method (needs Python 3)
+
+1. Close the updater. In its `updateFile` folder, copy the `.dat` file (356,380 bytes) somewhere safe as `official.dat`.
+2. Create the patched file. The script stops if the input is not the exact expected file:
 
    ```
    python patch.py official.dat patched.dat
    ```
-4. Close the updater. Replace the `.dat` in `updateFile` with `patched.dat`, keeping the original file name.
-5. Turn the controller off (hold **Home** for about 8 seconds). Hold **only L1 + R1**, plug in the USB cable, and release after 2 seconds. It should appear as `8BitDo Boot` (`2DC8:3208`).
-6. In the updater choose **Ultimate 2.4g**, then **V2.04**, and update. The updater still shows 2.04.
-7. Put `official.dat` back in `updateFile` under the same name, so that a later recovery really installs the official firmware.
+3. Replace the `.dat` in `updateFile` with `patched.dat`, keeping the original file name.
+4. Repeat the L1 + R1 update from step 1. The updater still shows 2.04.
+5. Put `official.dat` back in `updateFile` under the original name, so that a later recovery really installs the official firmware.
+
+### Step 2, alternative: guided installer (no Python)
+
+Double-click **`install.bat`** and follow the window. You repeat the L1 + R1 update yourself; the installer checks and backs up the official file, puts the modified one in its place, and restores the official one at the end.
+
+It downloads nothing, needs no administrator rights and does not write to the controller itself. Windows may show a warning because the file comes from the Internet: the code is readable in [install.ps1](install.ps1). If you close the window halfway, run it again: it puts the official file back first.
+
+The installer is newer than the patch: its file handling was tested on copies, not yet through a complete update on a controller.
 
 ## Use
 
@@ -65,4 +80,4 @@ The controller uses a JieLi AC695x/BR23 chip. Its firmware already contains a do
 
 ## License
 
-The script and documentation are under the [MIT License](LICENSE). The official firmware belongs to 8BitDo and is not distributed here.
+The scripts and documentation are under the [MIT License](LICENSE). The official firmware belongs to 8BitDo and is not distributed here.

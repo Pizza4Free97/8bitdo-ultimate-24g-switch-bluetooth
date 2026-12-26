@@ -8,13 +8,37 @@ Modifica non ufficiale che collega l'**8BitDo Ultimate 2.4G Wireless** direttame
 
 ## Installazione
 
-1. Con il programma ufficiale 8BitDo per Windows installa una volta la 2.04 originale e impara la procedura di recupero qui sotto.
-2. Nella cartella `updateFile` del programma trovi il `.dat` scaricato (356.380 byte). Copialo al sicuro come `official.dat`.
-3. Crea il file modificato (serve Python 3): `python patch.py official.dat patched.dat`. Se il file di partenza non è quello giusto, lo script si ferma.
-4. Chiudi il programma e sostituisci il `.dat` in `updateFile` con `patched.dat`, mantenendo il nome originale.
-5. Spegni il controller (**Home** per circa 8 secondi). Tieni premuti **solo L1 + R1**, collega il cavo e rilascia dopo 2 secondi.
-6. Nel programma scegli **Ultimate 2.4g**, poi **V2.04**, e aggiorna.
-7. Rimetti `official.dat` in `updateFile` con lo stesso nome.
+Servono Windows, il programma ufficiale *8BitDo Firmware Updater* e un cavo USB. **Qui non c'è nessun firmware**, solo i byte modificati.
+
+### Passo 1: installa una volta la 2.04 ufficiale
+
+1. Spegni il controller (tieni **Home** per circa 8 secondi).
+2. Tieni premuti **solo L1 + R1**, collega il cavo e rilascia dopo 2 secondi.
+3. Nel programma 8BitDo scegli **Ultimate 2.4g**, poi **V2.04**, e aggiorna.
+
+Così il file ufficiale viene scaricato, e impari anche come tornare all'originale.
+
+Poi [scarica il progetto](https://github.com/Pizza4Free97/8bitdo-ultimate-24g-switch-bluetooth/archive/refs/heads/main.zip), **estrai tutto lo ZIP** e scegli **uno** dei due metodi.
+
+### Passo 2: metodo manuale (serve Python 3)
+
+1. Chiudi il programma. Nella sua cartella `updateFile` copia il file `.dat` (356.380 byte) al sicuro come `official.dat`.
+2. Crea il file modificato. Se il file di partenza non è quello giusto, lo script si ferma:
+
+   ```
+   python patch.py official.dat patched.dat
+   ```
+3. Sostituisci il `.dat` in `updateFile` con `patched.dat`, mantenendo il nome originale.
+4. Ripeti l'aggiornamento con L1 + R1 del passo 1. Il programma mostra sempre 2.04.
+5. Rimetti `official.dat` in `updateFile` con il nome originale, così un eventuale ripristino installa davvero il firmware ufficiale.
+
+### Passo 2, alternativa: installatore guidato (senza Python)
+
+Fai doppio clic su **`install.bat`** e segui la finestra. L'aggiornamento con L1 + R1 lo ripeti tu; l'installatore controlla e salva il file ufficiale, mette al suo posto quello modificato e alla fine rimette l'originale.
+
+Non scarica nulla, non richiede diritti di amministratore e non scrive direttamente sul controller. Windows può mostrare un avviso perché il file arriva da Internet: il codice è leggibile in [install.ps1](install.ps1). Se chiudi la finestra a metà, riaprila: per prima cosa rimette il file ufficiale.
+
+L'installatore è più recente della modifica: la gestione dei file è stata provata su copie, non ancora con un aggiornamento completo su un controller.
 
 ## Uso
 
