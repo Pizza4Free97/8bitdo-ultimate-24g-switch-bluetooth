@@ -18,8 +18,8 @@ An unofficial patch that lets the **8BitDo Ultimate 2.4G Wireless Controller** c
 
 ## Status
 
-- Works: pairing, stable connection, buttons (A/B and X/Y placed as they are with the dongle).
-- Not verified: reconnecting after the console sleeps, very long sessions, waking the console, rumble, motion controls.
+- Works: pairing, stable connection, automatic reconnection after the console sleeps, buttons (A/B and X/Y placed as they are with the dongle).
+- Not verified: very long sessions, waking the console, rumble, motion controls.
 - The normal dongle mode still works.
 
 ## What you need

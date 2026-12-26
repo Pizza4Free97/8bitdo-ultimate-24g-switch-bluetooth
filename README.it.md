@@ -28,6 +28,8 @@ Per tornare al dongle: selettore su **D**, **Profile** per circa 5 secondi, fino
 
 Controller spento, **solo L1 + R1** premuti, collega il cavo, rilascia dopo 2 secondi e installa la 2.04 ufficiale. Se non viene riconosciuto, prova un'altra porta USB. Non è stato provato il recupero da un controller bloccato da acceso.
 
-## Non ancora verificati
+## Stato
 
-Riconnessione dopo la sospensione della console, sessioni molto lunghe, risveglio della console, vibrazione, sensori di movimento, Switch 2.
+**Funzionano:** abbinamento, collegamento stabile, riconnessione automatica dopo la sospensione della console, tasti (A/B e X/Y disposti come con il dongle).
+
+**Non ancora verificati:** sessioni molto lunghe, risveglio della console, vibrazione, sensori di movimento, Switch 2.
