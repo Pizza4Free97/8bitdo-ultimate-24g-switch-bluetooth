@@ -1,10 +1,23 @@
-# 8BitDo Ultimate 2.4G (81HA): Bluetooth diretto con Nintendo Switch
+# 8BitDo Ultimate 2.4G su Nintendo Switch: collegarlo in Bluetooth senza dongle
 
-Modifica non ufficiale che collega l'**8BitDo Ultimate 2.4G Wireless** direttamente alla Nintendo Switch via Bluetooth, **senza il dongle USB**.
+L'**8BitDo Ultimate 2.4G Wireless** (modello **81HA**) è venduto per PC e, così com'è, non si abbina alla Nintendo Switch in Bluetooth. Questa modifica non ufficiale del firmware aggiunge la funzione: il controller si collega **direttamente alla Switch, senza dongle USB**, e continua a funzionare sul PC con il suo dongle.
+
+🇬🇧 [English instructions](README.md)
+
+**Ti basta usarlo sulla Switch, anche con il dongle?** Forse questa modifica non ti serve: vedi [Usarlo sulla Switch con il dongle](#usarlo-sulla-switch-con-il-dongle-senza-modifiche).
 
 > **Sperimentale, a tuo rischio.** Provata su **un solo controller e una sola Nintendo Switch 1**. Un firmware modificato può rendere inutilizzabile il controller e far decadere la garanzia. Progetto non affiliato a 8BitDo o Nintendo.
 
 **Solo per il modello 81HA con selettore X/D e firmware ufficiale 2.04.** Non usarla su altri modelli.
+
+## Usarlo sulla Switch con il dongle, senza modifiche
+
+Funziona con il **firmware originale** (provato con controller 2.04, dongle 1.1, Switch 1):
+
+1. Collega il dongle alla Switch e accendi il controller, in modo che si colleghino.
+2. Tieni premuti **solo L1 + Select (-)** per circa 10 secondi. Il dongle si presenta come un Pro Controller.
+
+La stessa combinazione azzera anche le personalizzazioni dei tasti. Potresti doverla ripetere dopo aver spento il controller.
 
 ## Installazione
 
@@ -51,6 +64,40 @@ Per tornare al dongle: selettore su **D**, **Profile** per circa 5 secondi, fino
 ## Recupero
 
 Controller spento, **solo L1 + R1** premuti, collega il cavo, rilascia dopo 2 secondi e installa la 2.04 ufficiale. Se non viene riconosciuto, prova un'altra porta USB. Non è stato provato il recupero da un controller bloccato da acceso.
+
+## Domande frequenti
+
+**L'8BitDo Ultimate 2.4G funziona sulla Nintendo Switch?**
+Sì. Con il firmware originale funziona tramite il dongle, dopo aver tenuto premuti L1 + Select. Con questa modifica si collega anche in Bluetooth, senza dongle.
+
+**Perché non si abbina alla Switch in Bluetooth?**
+Il firmware originale non si presenta come un controller accettato dalla Switch. La modifica aggiunge proprio questo.
+
+**Posso ancora usarlo sul PC?**
+Sì, con il dongle: selettore su **D**, tieni **Profile** per circa 5 secondi, fino a due vibrazioni.
+
+**Posso tornare al firmware ufficiale?**
+Sì, reinstallando la 2.04 ufficiale come descritto in [Recupero](#recupero).
+
+**Funziona con Ultimate Bluetooth, Ultimate 2C, Ultimate C o altri controller 8BitDo?**
+No. È solo per l'Ultimate 2.4G, modello 81HA, con selettore X/D.
+
+**Funziona su Switch 2 o Switch Lite?**
+Non provato. Se provi, [apri una segnalazione](https://github.com/Pizza4Free97/8bitdo-ultimate-24g-switch-bluetooth/issues) e racconta com'è andata.
+
+**Può danneggiare il controller?**
+Installare un firmware modificato comporta sempre un rischio. La modifica non tocca la parte di avvio (bootloader) e il recupero è stato provato, ma non c'è alcuna garanzia.
+
+## Curiosità: codice per la Switch lasciato a metà nel firmware ufficiale
+
+Analizzando i file ufficiali abbiamo scoperto che il supporto alla Switch c'era già, in parte:
+
+- **Nel controller (2.04):** c'è del codice che risponde ai comandi Pro Controller della Switch in Bluetooth, ma è dormiente. Il firmware sceglie sempre un altro tipo di controller, quindi quel codice non viene mai usato.
+- **Cosa mancava:** l'identità da Pro Controller mostrata durante l'abbinamento e la parte che invia tasti e levette alla Switch in Bluetooth.
+- **C'è anche una modalità Switch via cavo USB**, inutilizzabile per giocare. La modifica riusa il suo spazio per il codice nuovo.
+- **Nel dongle (1.1):** la modalità Pro Controller c'è e funziona, dietro alla combinazione L1 + Select descritta sopra.
+
+In pratica la modifica risveglia e completa qualcosa che era già nel chip. Non sappiamo perché quel codice sia rimasto lì: potrebbe essere condiviso con altri prodotti, oppure una funzione mai finita. Sono conclusioni tratte dalla lettura del codice, non informazioni di 8BitDo.
 
 ## Stato
 

@@ -1,8 +1,10 @@
-# 8BitDo Ultimate 2.4G (81HA): direct Bluetooth to Nintendo Switch
+# 8BitDo Ultimate 2.4G on Nintendo Switch: connect over Bluetooth without the dongle
 
-An unofficial patch that lets the **8BitDo Ultimate 2.4G Wireless Controller** connect straight to a Nintendo Switch over Bluetooth, **without the USB dongle**. The stock firmware does not offer this.
+The **8BitDo Ultimate 2.4G Wireless Controller** (model **81HA**) is sold for PC and does not pair with a Nintendo Switch over Bluetooth out of the box. This unofficial firmware patch adds that: the controller connects **directly to the Switch, with no USB dongle**, and still works on PC with its dongle.
 
 🇮🇹 [Istruzioni in italiano](README.it.md)
+
+**Just want it to work on the Switch and don't mind the dongle?** You may not need this patch: see [Use it on Switch with the dongle](#use-it-on-switch-with-the-dongle-no-patch-needed).
 
 > **Experimental. Use at your own risk.** It has been tested on **one controller and one Nintendo Switch 1**. Flashing modified firmware can make a controller unusable and may void the warranty. This project is not affiliated with 8BitDo or Nintendo.
 
@@ -20,7 +22,16 @@ An unofficial patch that lets the **8BitDo Ultimate 2.4G Wireless Controller** c
 
 - Works: pairing, stable connection, automatic reconnection after the console sleeps, buttons (A/B and X/Y placed as they are with the dongle).
 - Not verified: very long sessions, waking the console, rumble, motion controls.
-- The normal dongle mode still works.
+- The dongle still works on PC after the patch.
+
+## Use it on Switch with the dongle (no patch needed)
+
+This works with the **stock firmware** (tested with controller 2.04, dongle 1.1, Switch 1):
+
+1. Plug the dongle into the Switch and turn the controller on, so that they connect.
+2. Hold **only L1 + Select (-)** for about 10 seconds. The dongle then presents itself as a Pro Controller.
+
+The same combination also resets custom button mappings. You may have to repeat it after turning the controller off.
 
 ## Install
 
@@ -68,6 +79,40 @@ Back to the dongle: slider on **D**, hold **Profile** for about 5 seconds until 
 ## Recovery
 
 Controller off, hold **only L1 + R1**, plug in the cable, release after 2 seconds, then install the official 2.04 with the official updater. If it is not detected, try another USB port. The patch does not touch the bootloader area of the file. Recovery was tested from a powered-off controller, not from one frozen while powered on.
+
+## FAQ
+
+**Does the 8BitDo Ultimate 2.4G work on Nintendo Switch?**
+Yes. With the stock firmware it works through the dongle after holding L1 + Select. With this patch it also connects over Bluetooth without the dongle.
+
+**Why does my 8BitDo Ultimate 2.4G not pair with the Switch over Bluetooth?**
+The stock firmware does not identify itself as a controller the Switch accepts. The patch adds that.
+
+**Can I still use it on PC?**
+Yes, with the dongle: slider on **D**, hold **Profile** for about 5 seconds until you feel two vibrations.
+
+**Can I go back to the official firmware?**
+Yes, reinstall the official 2.04 as described in [Recovery](#recovery).
+
+**Does it work with the Ultimate Bluetooth, Ultimate 2C, Ultimate C or other 8BitDo controllers?**
+No. It is only for the Ultimate 2.4G, model 81HA, with the X/D slider.
+
+**Does it work on Switch 2 or Switch Lite?**
+Not tested. If you try, please [open an issue](https://github.com/Pizza4Free97/8bitdo-ultimate-24g-switch-bluetooth/issues) and say how it went.
+
+**Can it damage my controller?**
+Flashing any modified firmware carries a risk. The patch does not touch the bootloader area of the file, and recovery was tested, but nothing is guaranteed.
+
+## Curiosity: half-finished Switch code in the official firmware
+
+While disassembling the official files, we found that Switch support was already partly there:
+
+- **In the controller (2.04):** there is code that answers the Switch's Pro Controller commands over Bluetooth, but it is dormant. The firmware always selects another controller type, so that code is never used.
+- **What was missing:** the Pro Controller identity shown during pairing, and the part that sends buttons and sticks to the Switch over Bluetooth.
+- **There is also a Switch mode over the USB cable**, which is not usable for playing. The patch reuses its space for the new code.
+- **In the dongle (1.1):** the Pro Controller mode is there and works, behind the L1 + Select combination described above.
+
+So the patch mostly wakes up and completes what was already in the chip. We do not know why the code was left there: it could be shared with other products, or an unfinished feature. These findings come from reading the code, not from 8BitDo.
 
 ## How it works
 
