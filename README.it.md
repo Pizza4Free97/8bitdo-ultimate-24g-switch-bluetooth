@@ -12,12 +12,15 @@ L'**8BitDo Ultimate 2.4G Wireless** (modello **81HA**) è venduto per PC e, cos�
 
 ## Usarlo sulla Switch con il dongle, senza modifiche
 
-Funziona con il **firmware originale** (provato con controller 2.04, dongle 1.1, Switch 1):
+È una funzione ufficiale 8BitDo del **firmware originale**, descritta nelle [FAQ 8BitDo](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html):
 
-1. Collega il dongle alla Switch e accendi il controller, in modo che si colleghino.
-2. Tieni premuti **solo L1 + Select (-)** per circa 10 secondi. Il dongle si presenta come un Pro Controller.
+1. Sulla Switch apri *Impostazioni di sistema > Controller e sensori* e attiva la **comunicazione via cavo del Pro Controller**.
+2. Inserisci il dongle nella base della Switch e accendi il controller, con il selettore su **X** o **D**.
+3. Tieni premuti **solo L1 (LB) + Select (-)** per circa 5 secondi, fino a una breve vibrazione. Sul nostro controller li abbiamo tenuti per circa 10 secondi.
 
-La stessa combinazione azzera anche le personalizzazioni dei tasti. Potresti doverla ripetere dopo aver spento il controller.
+Secondo 8BitDo, così non funzionano sensori di movimento, vibrazione HD, amiibo e risveglio della console. La stessa combinazione azzera anche le personalizzazioni dei tasti, e potresti doverla ripetere dopo aver spento il controller.
+
+**Hai già una Switch modificata?** [MissionControl](https://github.com/ndeadly/MissionControl) elenca questo controller tra quelli supportati e modifica la console invece del controller. Richiede il custom firmware Atmosphère. Non l'abbiamo provato. La modifica di questo progetto è per una Switch **non modificata**.
 
 ## Installazione
 
@@ -95,7 +98,7 @@ Analizzando i file ufficiali abbiamo scoperto che il supporto alla Switch c'era 
 - **Nel controller (2.04):** c'è del codice che risponde ai comandi Pro Controller della Switch in Bluetooth, ma è dormiente. Il firmware sceglie sempre un altro tipo di controller, quindi quel codice non viene mai usato.
 - **Cosa mancava:** l'identità da Pro Controller mostrata durante l'abbinamento e la parte che invia tasti e levette alla Switch in Bluetooth.
 - **C'è anche una modalità Switch via cavo USB**, inutilizzabile per giocare. La modifica riusa il suo spazio per il codice nuovo.
-- **Nel dongle (1.1):** la modalità Pro Controller c'è e funziona, dietro alla combinazione L1 + Select descritta sopra.
+- **Nel dongle (1.1):** la modalità Pro Controller è completa. È la funzione ufficiale L1 + Select descritta sopra.
 
 In pratica la modifica risveglia e completa qualcosa che era già nel chip. Non sappiamo perché quel codice sia rimasto lì: potrebbe essere condiviso con altri prodotti, oppure una funzione mai finita. Sono conclusioni tratte dalla lettura del codice, non informazioni di 8BitDo.
 

@@ -26,12 +26,15 @@ The **8BitDo Ultimate 2.4G Wireless Controller** (model **81HA**) is sold for PC
 
 ## Use it on Switch with the dongle (no patch needed)
 
-This works with the **stock firmware** (tested with controller 2.04, dongle 1.1, Switch 1):
+This is an official 8BitDo feature of the **stock firmware**, described in the [8BitDo FAQ](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html):
 
-1. Plug the dongle into the Switch and turn the controller on, so that they connect.
-2. Hold **only L1 + Select (-)** for about 10 seconds. The dongle then presents itself as a Pro Controller.
+1. On the Switch, open *System Settings > Controllers and Sensors* and turn on **Pro Controller Wired Communication**.
+2. Plug the dongle into the Switch dock and turn the controller on, with the slider on **X** or **D**.
+3. Hold **only L1 (LB) + Select (-)** for about 5 seconds, until a short vibration. On our controller we held it for about 10 seconds.
 
-The same combination also resets custom button mappings. You may have to repeat it after turning the controller off.
+According to 8BitDo, motion controls, HD rumble, amiibo and waking the console do not work this way. The same combination also resets custom button mappings, and you may have to repeat it after turning the controller off.
+
+**Already using a modded Switch?** [MissionControl](https://github.com/ndeadly/MissionControl) lists this controller among the supported ones and changes the console instead of the controller. It needs the Atmosphère custom firmware. We have not tested it. The patch in this repository is for an **unmodified** Switch.
 
 ## Install
 
@@ -110,7 +113,7 @@ While disassembling the official files, we found that Switch support was already
 - **In the controller (2.04):** there is code that answers the Switch's Pro Controller commands over Bluetooth, but it is dormant. The firmware always selects another controller type, so that code is never used.
 - **What was missing:** the Pro Controller identity shown during pairing, and the part that sends buttons and sticks to the Switch over Bluetooth.
 - **There is also a Switch mode over the USB cable**, which is not usable for playing. The patch reuses its space for the new code.
-- **In the dongle (1.1):** the Pro Controller mode is there and works, behind the L1 + Select combination described above.
+- **In the dongle (1.1):** the Pro Controller mode is complete. This is the official L1 + Select feature described above.
 
 So the patch mostly wakes up and completes what was already in the chip. We do not know why the code was left there: it could be shared with other products, or an unfinished feature. These findings come from reading the code, not from 8BitDo.
 
