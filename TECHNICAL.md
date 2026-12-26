@@ -1,6 +1,6 @@
 # Technical notes
 
-Addresses are runtime addresses in firmware 2.04 (81HA), found by static analysis. `file offset = address - 0x1dfc000`, plus the 28-byte `.dat` header. RAM code at `0x2000000` comes from file offset `0x47c34`. All new behaviour depends on `gamepad_type == 0` (Switch mode), except where noted.
+Addresses are runtime addresses in firmware 2.04 (81HA), found by static analysis. `file offset = address - 0x1dfc000`, plus the 28-byte `.dat` header. RAM code at `0x2000000` comes from file offset `0x47c34`. In [patch_v204.json](patch_v204.json), `offset` is the decimal position in the `.dat` (header included), while `address` and `note` are for reading only and are ignored by the scripts; `address` is the first changed byte, which can fall inside an instruction. All new behaviour depends on `gamepad_type == 0` (Switch mode), except where noted.
 
 | Address | Change |
 |---|---|

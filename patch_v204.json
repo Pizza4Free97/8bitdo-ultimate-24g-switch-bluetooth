@@ -8,66 +8,98 @@
  "changes": [
   {
    "offset": 16412,
+   "address": "0x1e00000",
+   "note": "app_area_head entry: updated CRC-16 fields",
    "new": "cb60c53e"
   },
   {
    "offset": 16444,
+   "address": "0x1e00020",
+   "note": "app.bin entry: updated CRC-16 fields",
    "new": "d3f09520"
   },
   {
    "offset": 31798,
+   "address": "0x1e03c1a",
+   "note": "Subcommand table: 05, 06, 07 now go to the acknowledge path",
    "new": "43640b"
   },
   {
    "offset": 31982,
+   "address": "0x1e03cd2",
+   "note": "Unknown subcommands: jump to the new acknowledge code",
    "new": "3e16b4c8"
   },
   {
    "offset": 59522,
+   "address": "0x1e0a866",
+   "note": "No sniff request from the controller in Switch mode",
    "new": "6128ee6f"
   },
   {
    "offset": 59536,
+   "address": "0x1e0a874",
+   "note": "HID control channel closed: no immediate power-off in Switch mode",
    "new": "6c32ec64"
   },
   {
    "offset": 60270,
+   "address": "0x1e0ab52",
+   "note": "Disconnection handler: reconnect after signal loss (HCI reason 8), otherwise power off",
    "new": "8afefe10"
   },
   {
    "offset": 60362,
+   "address": "0x1e0abae",
+   "note": "No sniff request from the controller in Switch mode",
    "new": "aabe2e31"
   },
   {
    "offset": 62300,
+   "address": "0x1e0b340",
+   "note": "Register the Pro Controller identity (1e0b340 and 1e0b34a)",
    "new": "4b7c6246709f2ceb81e66f15b9a0"
   },
   {
    "offset": 75193,
+   "address": "0x1e0e59d",
+   "note": "Button packet builder: remove the USB-connected check (instruction at 1e0e59c)",
    "new": "8429"
   },
   {
    "offset": 77816,
+   "address": "0x1e0efdc",
+   "note": "New code and Bluetooth records, in place of the Switch-over-cable function",
    "new": "952a75cb96c2880ed4dd354ab54b47e1635f2e85eaf6573a0fd2006c0285ba3ad819d5f49fc68cd9d0c2ecb603bcd8d18758da4d9ad4cb217abb8137058a4ae97cf9f2e4c2ca588b906184567655a8b0bc6cb8e6b11bb973c78ecdf52715fe9bc14d9732cbe960dd9122c443cda58c4ed2a5cab503f58f9eb69ff23c9952b78ed4517a0c53e7f318d96b0ce20245b8b1aa8fc07d1367d27b3ea088a621d6eb70b12dad6fb6b8ecd8c1502b8911cb26e4734c2ae07d6303061b7b5ba75c9919264db9528e3367f99b083044a052a07d9d34041d09102961c39049ac6af4e3f5ece1803a22455fac32982344a052ad7d981567db96297ac68e151813223428b6cc19b5f6555066cb797c4734c8368418fe7060d3655334c0389d2970e6814b581f8199928252b46cd190214dab53ad6c8dcead7dd69e54b357881f0d3a7fcfbf5eedd193275aa64e98272339a052a463f3c68e3d52b66ded921a364bf6dfba68b741eee8e34b9f2c49a4215da943ad69f6d3eee2c78d367edb8f7dc0f76b227784d5b9518a438f391024245db876ad68f2efccb466883b112c345caa56a55882174791315272f7ecfd81752ddb37c80ca1f60b308fb1fc42058ddba549b5066427e17d402017efcd9a342a0ac03cd00cbce1653c68d5a151b168e1c484317bc7891c0959836ffead5193276ca85ba66fe7145c5deecfde5ce9d9b96540e2e1ee213959f9c116ce19289020c1995b941cda3178306060fb9d192589944c4b150b971641a25593a005d91020c19a5bb67f3dddff2df8f061d6f6efd599383270ebf38c6f35dc83a74e9d102b7dbc52a00d404f226f7cb8d082426a68fb548a130c1325236580b81f184e91226356ad850a407a41acf0c1802c8452af55b9248bb27e2c7871f88a1679108412d5abd79403241ffd7fc55ab5caad568d4b746dc05080e543962f8e7ed9de98264da053850316003a2541922a49c38d0a3d6bc8297ae4e0f29523b168e498112244a952850a14093366cc981103060c3953a66dda952a75eaf5eaab56ac58912244a952850a142850a040a142a54ab56af5cbb74fbf7eddba558ba3468c18112244a952850a142871e2c4a973c78e3d5b970f1e3c59b2458a354b1a493c58912295454696aa364f9ee2f1c8b5d891e09abb77eefd0a5a6998d5ca8348caba1360048bd285ea9d6aa75f9fffa2ead5aa5458df539dbc3b558bc8a5774e2c58e52614442581fa9b9adf1949d6e26415eb38af08d55eef16fd9c57d17f2cec19600ac5439ae17f73ae1de396d7d10edd1b710d7a8469290c95eb77ac441c7700c52644a9278194bc54e2d1d5e4e850a008e523650d312167277b860dfce6dd39b38354b0729ce312d83f57ae0c787a34c8c0f1ac85412501f55d6e126b9eecb8e5239c4773d52bb7807991cd45ca6bc2056779c705738f1e681ff2b2b3468c18c0ce009ad1cc6eb6d8780b482dcef5a862bda7c90a4a28e7b02fa967d6fa6cd8912244a973e6ccb972c58a354bb74f9e3c59b2458a354bb74fbf5fbe13264c98112244a973e6ccb972e4c8b143862d5ab468d0812346ad7bd78f3f7e0b162c58912244a973e6ccb953870e3d7ad58b160d3b76ecf9d3872f7fdf9f1f03060c18112244a973e6ccb953a64cb972e4e9d2850a142850a061e3e7efffdf3b76ecd8912244a973e6cc98304182042973c7af5e9d1b366cf9d3872f7ffedd3366cc98112244a973e6cc983060c0802142a56bd6ac79f2c58a354bb74f9e1d2b56ac58912244a973e6cc981103060c181103276fffdf9f1f1f1f1f1f1f3e7c23468c18112244a973e6cc9811224488102061e3e7cebd5bb66cf9d3872f5ebc5bb66cd8912244a9"
   },
   {
    "offset": 244322,
+   "address": "0x1e37a46",
+   "note": "Sniff as slave: fixed receive window (1e37a46 and 1e37a4e)",
    "new": "a1f55bc0a9f3462da2f3729a"
   },
   {
    "offset": 269444,
+   "address": "0x1e3dc68",
+   "note": "Load the saved Bluetooth state with the slider on X too",
    "new": "75eaf5ea"
   },
   {
    "offset": 298186,
+   "address": "RAM 0x200107a",
+   "note": "Never send the USB-only packet 00 81 02 over Bluetooth",
    "new": "728e1e920102"
   },
   {
    "offset": 298662,
+   "address": "RAM 0x2001256",
+   "note": "Subcommand reply: jump to new code that sets the right number (instruction at 2001254)",
    "new": "9fca"
   },
   {
    "offset": 300232,
+   "address": "RAM 0x2001878",
+   "note": "Send buttons and sticks through the new Bluetooth report code (instruction at 2001876)",
    "new": "01fe"
   }
  ]

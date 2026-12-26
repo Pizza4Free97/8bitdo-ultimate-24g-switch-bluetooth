@@ -41,8 +41,9 @@ function Find-Updater {
     throw (T 'No folder chosen.' 'Nessuna cartella scelta.')
 }
 
+# Path is empty when the updater runs as administrator and this script does not: treat it as open.
 function Wait-UpdaterClosed([string]$folder) {
-    while (Get-Process -Name '8BitDo Firmware Updater' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and (Split-Path $_.Path) -eq $folder }) {
+    while (Get-Process -Name '8BitDo Firmware Updater' -ErrorAction SilentlyContinue | Where-Object { -not $_.Path -or (Split-Path $_.Path) -eq $folder }) {
         Wait-Enter (T 'Close the 8BitDo updater, then press ENTER' 'Chiudi il programma 8BitDo, poi premi INVIO')
     }
 }

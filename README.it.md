@@ -8,8 +8,6 @@ L'**8BitDo Ultimate 2.4G Wireless** (modello **81HA**) è venduto per PC e, cos�
 
 > **Sperimentale, a tuo rischio.** Provata su **un solo controller e una sola Nintendo Switch 1**. Un firmware modificato può rendere inutilizzabile il controller e far decadere la garanzia. Progetto non affiliato a 8BitDo o Nintendo.
 
-**Solo per il modello 81HA con selettore X/D e firmware ufficiale 2.04.** Non usarla su altri modelli.
-
 ## Quale controller hai? Guarda prima il selettore
 
 8BitDo ha venduto due controller quasi identici, che vengono spesso confusi. **Guarda il selettore della modalità:**
@@ -24,6 +22,22 @@ Il punto che confonde: anche l'**Ultimate Bluetooth** ha "2.4G" sul selettore, p
 Se hai il selettore **Bluetooth / 2.4G** non ti serve nessuna modifica: mettilo su Bluetooth e tieni premuto il pulsante di abbinamento per circa 3 secondi, come nel [manuale ufficiale](https://manual.8bitdo.com/ultimate-bluetooth-controller/ultimate-switch-bluetooth.html). Le FAQ 8BitDo chiamano quella posizione "S".
 
 Fonti: FAQ 8BitDo per [Ultimate 2.4G](https://support.8bitdo.com/faq/ultimate-2-4g-controller.html) e [Ultimate Bluetooth](https://support.8bitdo.com/faq/ultimate-bluetooth-controller.html).
+
+## Compatibilità
+
+| | |
+|---|---|
+| Controller | Ultimate 2.4G Wireless, modello **81HA**, con selettore **X/D** |
+| Firmware di partenza | solo **2.04** ufficiale (controllato con SHA-256) |
+| Console | provato su Switch 1; Switch 2 non provata |
+
+**Non usarla** su Ultimate Bluetooth, Ultimate 2C, Ultimate C, 3-mode o altri modelli: l'hardware è diverso.
+
+## Stato
+
+- Funzionano: abbinamento, collegamento stabile, riconnessione automatica dopo la sospensione della console, tasti (A/B e X/Y disposti come con il dongle).
+- Non verificati: sessioni molto lunghe, risveglio della console, vibrazione, sensori di movimento.
+- Il dongle continua a funzionare sul PC dopo la modifica.
 
 ## Usarlo sulla Switch con il dongle, senza modifiche
 
@@ -75,13 +89,14 @@ L'installatore è più recente della modifica: la gestione dei file è stata pro
 
 1. Selettore su **D**: tieni **Profile** per circa 5 secondi, fino a **una** vibrazione (due vibrazioni = 2.4G).
 2. Selettore su **X**.
-3. Sulla Switch apri *Controller > Cambia impugnatura/ordine* e tieni la **stella** per circa 3 secondi. Non tenerla premuta mentre giochi.
+3. Sulla Switch apri *Controller > Cambia impugnatura/ordine* e tieni la **stella** per circa 3 secondi.
+4. Non tenere premuta la stella mentre giochi: interrompe il collegamento.
 
 Per tornare al dongle: selettore su **D**, **Profile** per circa 5 secondi, fino a due vibrazioni.
 
 ## Recupero
 
-Controller spento, **solo L1 + R1** premuti, collega il cavo, rilascia dopo 2 secondi e installa la 2.04 ufficiale. Se non viene riconosciuto, prova un'altra porta USB. Non è stato provato il recupero da un controller bloccato da acceso.
+Controller spento, **solo L1 + R1** premuti, collega il cavo, rilascia dopo 2 secondi e installa la 2.04 ufficiale. Se non viene riconosciuto, prova un'altra porta USB. La modifica non tocca la parte di avvio (bootloader) del file. Il recupero è stato provato da controller spento, non da uno bloccato mentre è acceso.
 
 ## Domande frequenti
 
@@ -120,8 +135,15 @@ Analizzando i file ufficiali abbiamo scoperto che il supporto alla Switch c'era 
 
 In pratica la modifica risveglia e completa qualcosa che era già nel chip. Non sappiamo perché quel codice sia rimasto lì: potrebbe essere condiviso con altri prodotti, oppure una funzione mai finita. Sono conclusioni tratte dalla lettura del codice, non informazioni di 8BitDo.
 
-## Stato
+## Come funziona
 
-**Funzionano:** abbinamento, collegamento stabile, riconnessione automatica dopo la sospensione della console, tasti (A/B e X/Y disposti come con il dongle).
+Il controller usa un chip JieLi AC695x/BR23. Il suo firmware contiene già del codice dormiente che risponde ai comandi della Switch. I dettagli sono in [TECHNICAL.md](TECHNICAL.md) (in inglese).
 
-**Non ancora verificati:** sessioni molto lunghe, risveglio della console, vibrazione, sensori di movimento, Switch 2.
+## Crediti
+
+- [yoyicue/chitu-pro2-cfw](https://github.com/yoyicue/chitu-pro2-cfw): le sue note sugli intervalli di sniff brevi, sulla stessa famiglia di chip, hanno suggerito la correzione per la stabilità.
+- L'analisi e la modifica sono state realizzate con l'aiuto di Claude (Anthropic).
+
+## Licenza
+
+Gli script e la documentazione sono distribuiti con [licenza MIT](LICENSE). Il firmware ufficiale appartiene a 8BitDo e non viene distribuito qui.
